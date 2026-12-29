@@ -1,0 +1,15 @@
+{
+  "appId": "com.coachfit.app",
+  "appName": "CoachFit",
+  "webDir": "www",
+  "backgroundColor": "#0b1116",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0b1116",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}

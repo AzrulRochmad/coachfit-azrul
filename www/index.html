@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1116" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CoachFit — Latihan &amp; Nutrisi</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#32d77b" stroke-width="2" stroke-opacity="0.35"/>
+            <path d="M4.5 12.5H8L10.2 6.5L13.5 17.2L15.8 10.5L17 12.5H19.5" stroke="#f1f5f9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">CoachFit</div>
+          <div class="brand-sub" id="topbar-date">Hari ini</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="streak-pill" id="topbar-streak" title="Streak aktif">🔥 0</div>
+        <button class="icon-btn" id="btn-open-settings" aria-label="Pengaturan profil dan target">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: HARI INI -->
+      <section class="tab-panel active" id="tab-today">
+        <div class="notice-banner" id="onboarding-banner" style="display:none;">
+          <div>
+            <strong>Sesuaikan Targetmu</strong><br/>
+            Berat awal 65 kg &amp; target 62 kg adalah angka awal sementara. Ubah sesuai kondisi aktualmu.
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-banner-settings">Atur</button>
+        </div>
+
+        <div class="card card-hero">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <div class="small muted" id="today-greeting">Halo!</div>
+              <h2 class="section-heading" style="margin:2px 0 0;">Ringkasan Hari Ini</h2>
+            </div>
+            <span class="badge badge-green" id="today-goal-badge">Cutting</span>
+          </div>
+          <div class="hero-grid">
+            <div class="ring-wrap">
+              <div id="today-kcal-ring"></div>
+              <div class="ring-center">
+                <div class="ring-val" id="today-rem-kcal">0</div>
+                <div class="ring-lbl" id="today-rem-lbl">sisa kkal</div>
+              </div>
+            </div>
+            <div class="hero-stats">
+              <div class="mini-stat"><span class="muted">Target</span><strong id="today-target-kcal">0 kkal</strong></div>
+              <div class="mini-stat"><span class="muted">Asupan</span><strong id="today-in-kcal" style="color:var(--primary)">0 kkal</strong></div>
+              <div class="mini-stat"><span class="muted">Terbakar</span><strong id="today-burn-kcal" style="color:var(--cyan)">0 kkal</strong></div>
+              <div class="mini-stat"><span class="muted">BMR / TDEE</span><strong id="today-bmr-tdee" class="small">0 / 0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Makro -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Makronutrisi</h3>
+            <button class="btn btn-ghost btn-sm" data-goto="meals">+ Catat Makan</button>
+          </div>
+          <div class="progress-row">
+            <div class="row-between small"><span>Protein</span><strong id="macro-p-text">0 / 0 g</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="macro-p-bar" style="width:0%;background:var(--primary)"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="row-between small"><span>Karbohidrat</span><strong id="macro-c-text">0 / 0 g</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="macro-c-bar" style="width:0%;background:var(--cyan)"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="row-between small"><span>Lemak</span><strong id="macro-f-text">0 / 0 g</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="macro-f-bar" style="width:0%;background:var(--amber)"></div></div>
+          </div>
+        </div>
+
+        <!-- Hidrasi & Langkah -->
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:13px;">
+            <div class="row-between" style="margin-bottom:6px;">
+              <h3 class="card-title">Air Minum</h3>
+              <span class="badge badge-cyan" id="water-pct">0%</span>
+            </div>
+            <div style="font-size:19px;font-weight:800;" id="water-val">0 ml</div>
+            <div class="tiny muted" id="water-target-lbl">target 2200 ml</div>
+            <div class="progress-track" style="margin:8px 0 10px;"><div class="progress-fill" id="water-bar" style="width:0%;background:var(--cyan)"></div></div>
+            <div class="row" style="gap:6px;">
+              <button class="btn btn-secondary btn-sm" id="btn-water-minus" style="flex:1;">-250</button>
+              <button class="btn btn-primary btn-sm" id="btn-water-plus" style="flex:1.4;">+250 ml</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:13px;">
+            <div class="row-between" style="margin-bottom:6px;">
+              <h3 class="card-title">Langkah</h3>
+              <span class="badge badge-green">Target 8rb</span>
+            </div>
+            <div style="font-size:19px;font-weight:800;" id="steps-val">0</div>
+            <div class="tiny muted">langkah hari ini</div>
+            <div class="progress-track" style="margin:8px 0 10px;"><div class="progress-fill" id="steps-bar" style="width:0%;background:var(--primary)"></div></div>
+            <div class="row" style="gap:6px;">
+              <button class="btn btn-secondary btn-sm" id="btn-steps-add1k" style="flex:1;">+1.000</button>
+              <button class="btn btn-secondary btn-sm" id="btn-steps-edit" style="flex:1;">Ubah</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saran Latihan Hari Ini -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Latihan Rekomendasi</h3>
+            <span class="badge badge-amber" id="today-wk-dur">30 mnt</span>
+          </div>
+          <div id="today-wk-summary" class="small muted" style="margin-bottom:10px;"></div>
+          <div class="row">
+            <button class="btn btn-primary" data-goto="workout" style="flex:1;">Mulai Latihan</button>
+            <button class="btn btn-secondary" id="btn-today-manual-wk">+ Log Manual</button>
+          </div>
+        </div>
+
+        <!-- Aksi Cepat Coach AI -->
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <h3 class="card-title">Butuh ide makan atau latihan?</h3>
+              <div class="small muted">Coach AI offline siap membaca sisa kalori &amp; targetmu.</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" data-goto="coach">Tanya</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LATIHAN -->
+      <section class="tab-panel" id="tab-workout">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h2 class="section-heading" style="margin:0;">Latihan &amp; Timer</h2>
+          <button class="btn btn-secondary btn-sm" id="btn-open-manual-wk">+ Log Manual</button>
+        </div>
+
+        <!-- Filter Generator -->
+        <div class="card">
+          <div class="small muted" style="font-weight:700;margin-bottom:6px;">Fokus Program</div>
+          <div class="chip-group" id="wk-goal-chips" style="margin-bottom:10px;">
+            <button class="chip active" data-val="fat_loss">Fat Loss</button>
+            <button class="chip" data-val="strength">Kekuatan</button>
+            <button class="chip" data-val="endurance">Endurance</button>
+          </div>
+          <div class="small muted" style="font-weight:700;margin-bottom:6px;">Durasi Tersedia</div>
+          <div class="chip-group" id="wk-dur-chips" style="margin-bottom:10px;">
+            <button class="chip" data-val="15">15 mnt</button>
+            <button class="chip active" data-val="30">30 mnt</button>
+            <button class="chip" data-val="45">45 mnt</button>
+          </div>
+          <div class="small muted" style="font-weight:700;margin-bottom:6px;">Peralatan</div>
+          <div class="chip-group" id="wk-eq-chips">
+            <button class="chip active" data-val="bodyweight">Tanpa Alat</button>
+            <button class="chip" data-val="dumbbell">Dumbbell</button>
+            <button class="chip" data-val="outdoor">Lari / Sepeda</button>
+          </div>
+        </div>
+
+        <!-- Interval Timer -->
+        <div class="timer-box">
+          <div class="timer-phase" id="timer-phase">SIAP</div>
+          <div class="timer-display" id="timer-display">00:40</div>
+          <div class="timer-ex" id="timer-ex">Pilih gerakan atau tekan Mulai untuk memulai timer</div>
+          <div class="progress-track" style="margin-bottom:12px;">
+            <div class="progress-fill" id="timer-progress" style="width:0%;background:var(--primary)"></div>
+          </div>
+          <div class="row" style="justify-content:center;gap:8px;">
+            <button class="btn btn-primary" id="btn-timer-toggle" style="min-width:110px;">Mulai</button>
+            <button class="btn btn-secondary" id="btn-timer-next">Lanjut</button>
+            <button class="btn btn-secondary" id="btn-timer-reset">Reset</button>
+          </div>
+          <div class="tiny muted" style="margin-top:8px;" id="timer-meta">Putaran 1 / 3 • Gerakan 1</div>
+        </div>
+
+        <!-- Daftar Gerakan -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title" id="wk-plan-title">Program Latihan</h3>
+              <div class="tiny muted" id="wk-plan-desc"></div>
+            </div>
+            <span class="badge badge-cyan" id="wk-est-kcal">~0 kkal</span>
+          </div>
+          <div class="item-list" id="wk-exercise-list"></div>
+          <div class="divider"></div>
+          <button class="btn btn-primary btn-block" id="btn-finish-workout">Selesaikan &amp; Catat Sesi Ini</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: MAKAN -->
+      <section class="tab-panel" id="tab-meals">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h2 class="section-heading" style="margin:0;">Menu &amp; Nutrisi</h2>
+          <button class="btn btn-primary btn-sm" id="btn-auto-mealplan">Rekomendasi Menu</button>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div>
+              <div class="small muted">Asupan Hari Ini</div>
+              <div style="font-size:21px;font-weight:800;"><span id="meals-total-kcal">0</span> <span class="small muted" id="meals-target-kcal">/ 0 kkal</span></div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-open-custom-food">+ Manual</button>
+          </div>
+          <div class="grid-3">
+            <div class="stat-tile">
+              <div class="tiny muted">Protein</div>
+              <div class="val" style="font-size:15px;color:var(--primary)" id="meals-p">0g</div>
+            </div>
+            <div class="stat-tile">
+              <div class="tiny muted">Karbo</div>
+              <div class="val" style="font-size:15px;color:var(--cyan)" id="meals-c">0g</div>
+            </div>
+            <div class="stat-tile">
+              <div class="tiny muted">Lemak</div>
+              <div class="val" style="font-size:15px;color:var(--amber)" id="meals-f">0g</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="meal-slots-container"></div>
+      </section>
+
+      <!-- TAB 4: COACH AI OFFLINE -->
+      <section class="tab-panel" id="tab-coach">
+        <div class="row-between" style="margin-bottom:8px;">
+          <div>
+            <h2 class="section-heading" style="margin:0;">Coach AI Offline</h2>
+            <div class="tiny muted">Berjalan lokal 100% tanpa kuota / API key</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-reset-chat">Reset</button>
+        </div>
+
+        <div class="chat-wrap" id="chat-messages"></div>
+
+        <div class="chat-chips" id="chat-quick-chips"></div>
+
+        <form class="chat-composer" id="chat-form">
+          <input type="text" class="input" id="chat-input" placeholder="Tanya menu makan, latihan, protein..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary" style="padding:10px 15px;">Kirim</button>
+        </form>
+      </section>
+
+      <!-- TAB 5: PROGRES -->
+      <section class="tab-panel" id="tab-progress">
+        <h2 class="section-heading" style="margin:0 0 10px;">Progres &amp; Backup</h2>
+
+        <div class="grid-2" style="margin-bottom:13px;">
+          <div class="stat-tile">
+            <div class="tiny muted">Berat Sekarang</div>
+            <div class="val" id="prog-weight-now">-</div>
+            <div class="tiny muted" id="prog-weight-eta">Target: -</div>
+          </div>
+          <div class="stat-tile">
+            <div class="tiny muted">BMI</div>
+            <div class="val" id="prog-bmi">-</div>
+            <div class="tiny muted" id="prog-bmi-cat">-</div>
+          </div>
+          <div class="stat-tile">
+            <div class="tiny muted">Total Sesi Latihan</div>
+            <div class="val" id="prog-total-wk">0</div>
+            <div class="tiny muted" id="prog-total-min">0 menit</div>
+          </div>
+          <div class="stat-tile">
+            <div class="tiny muted">Rata-rata 7 Hari</div>
+            <div class="val" id="prog-avg-kcal">0</div>
+            <div class="tiny muted">kkal / hari</div>
+          </div>
+        </div>
+
+        <!-- Log Berat Badan -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Tren Berat Badan</h3>
+            <button class="btn btn-primary btn-sm" id="btn-open-weight">+ Catat Berat</button>
+          </div>
+          <div class="chart-container" id="chart-weight"></div>
+          <div class="chart-tooltip" id="chart-weight-tip"></div>
+        </div>
+
+        <!-- Grafik Kalori 7 Hari -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Kalori 7 Hari Terakhir</h3>
+            <span class="badge badge-cyan" id="prog-target-badge">Target -</span>
+          </div>
+          <div class="chart-container" id="chart-calories"></div>
+          <div class="chart-tooltip" id="chart-calories-tip"></div>
+        </div>
+
+        <!-- Grafik Latihan 7 Hari -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Durasi Latihan 7 Hari</h3>
+          </div>
+          <div class="chart-container" id="chart-workouts"></div>
+          <div class="chart-tooltip" id="chart-workouts-tip"></div>
+        </div>
+
+        <!-- Riwayat Latihan -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Riwayat Latihan Terbaru</h3>
+          </div>
+          <div class="item-list" id="workout-history-list"></div>
+        </div>
+
+        <!-- Backup & Restore -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Backup &amp; Restore Data</h3>
+          </div>
+          <div class="small muted" style="margin-bottom:10px;">Simpan data agar aman saat update atau pindah HP Android.</div>
+          <div class="row wrap" style="gap:8px;">
+            <button class="btn btn-secondary btn-sm" id="btn-export-json">Unduh JSON</button>
+            <button class="btn btn-secondary btn-sm" id="btn-copy-json">Salin JSON</button>
+            <button class="btn btn-secondary btn-sm" id="btn-open-import">Impor Data</button>
+            <button class="btn btn-danger btn-sm" id="btn-reset-all">Reset Semua</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" role="tablist" aria-label="Navigasi utama">
+      <button class="nav-btn active" data-tab="today" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Hari Ini</span>
+      </button>
+      <button class="nav-btn" data-tab="workout" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
+        <span>Latihan</span>
+      </button>
+      <button class="nav-btn" data-tab="meals" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M18 3c-2 0-3 2-3 5v3a2 2 0 0 0 2 2h1v8"/></svg>
+        <span>Makan</span>
+      </button>
+      <button class="nav-btn" data-tab="coach" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Coach AI</span>
+      </button>
+      <button class="nav-btn" data-tab="progress" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Progres</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Settings / Profile -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="row-between" style="margin-bottom:12px;">
+        <h3 class="card-title" style="font-size:16px;">Profil &amp; Target BMR/TDEE</h3>
+        <button class="btn btn-secondary btn-sm" data-close="modal-settings">Tutup</button>
+      </div>
+      <form id="settings-form">
+        <div class="field">
+          <label for="set-name">Nama</label>
+          <input class="input" id="set-name" type="text" required />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="set-gender">Jenis Kelamin</label>
+            <select class="select" id="set-gender">
+              <option value="male">Laki-laki</option>
+              <option value="female">Perempuan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="set-age">Usia (tahun)</label>
+            <input class="input" id="set-age" type="number" min="13" max="90" required />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="set-height">Tinggi (cm)</label>
+            <input class="input" id="set-height" type="number" min="120" max="230" required />
+          </div>
+          <div class="field">
+            <label for="set-weight">Berat (kg)</label>
+            <input class="input" id="set-weight" type="number" step="0.1" min="30" max="220" required />
+          </div>
+          <div class="field">
+            <label for="set-target-weight">Target (kg)</label>
+            <input class="input" id="set-target-weight" type="number" step="0.1" min="30" max="220" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="set-activity">Tingkat Aktivitas</label>
+          <select class="select" id="set-activity"></select>
+        </div>
+        <div class="field">
+          <label for="set-goal">Tujuan Utama</label>
+          <select class="select" id="set-goal"></select>
+        </div>
+        <div class="field">
+          <label for="set-theme">Tema Tampilan</label>
+          <select class="select" id="set-theme">
+            <option value="dark">Gelap (Athletic Dark)</option>
+            <option value="light">Terang (Clean Light)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">Simpan &amp; Hitung Ulang</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Food Picker -->
+  <div class="modal-backdrop" id="modal-food-picker">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 class="card-title" style="font-size:16px;" id="picker-title">Tambah Makanan</h3>
+        <button class="btn btn-secondary btn-sm" data-close="modal-food-picker">Tutup</button>
+      </div>
+      <input class="input" id="food-search" type="search" placeholder="Cari makanan lokal (ayam, telur, tempe, kopi...)" />
+      <div class="picker-list" id="food-picker-list"></div>
+      <div class="divider"></div>
+      <button class="btn btn-secondary btn-block" id="btn-picker-to-custom">+ Input Makanan Custom</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Custom Food -->
+  <div class="modal-backdrop" id="modal-custom-food">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 class="card-title" style="font-size:16px;">Catat Makanan Manual</h3>
+        <button class="btn btn-secondary btn-sm" data-close="modal-custom-food">Tutup</button>
+      </div>
+      <form id="custom-food-form">
+        <div class="field">
+          <label for="cf-slot">Waktu Makan</label>
+          <select class="select" id="cf-slot">
+            <option value="sarapan">Sarapan</option>
+            <option value="makan_siang">Makan Siang</option>
+            <option value="makan_malam">Makan Malam</option>
+            <option value="camilan">Camilan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-name">Nama Makanan / Minuman</label>
+          <input class="input" id="cf-name" type="text" placeholder="Contoh: Nasi + Ayam Bakar" required />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cf-kcal">Kalori (kkal)</label>
+            <input class="input" id="cf-kcal" type="number" min="0" required />
+          </div>
+          <div class="field">
+            <label for="cf-p">Protein (g)</label>
+            <input class="input" id="cf-p" type="number" min="0" value="0" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cf-c">Karbo (g)</label>
+            <input class="input" id="cf-c" type="number" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="cf-f">Lemak (g)</label>
+            <input class="input" id="cf-f" type="number" min="0" value="0" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan ke Log Makan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Manual Workout -->
+  <div class="modal-backdrop" id="modal-manual-wk">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 class="card-title" style="font-size:16px;">Catat Latihan Manual</h3>
+        <button class="btn btn-secondary btn-sm" data-close="modal-manual-wk">Tutup</button>
+      </div>
+      <form id="manual-wk-form">
+        <div class="field">
+          <label for="mw-type">Jenis Aktivitas</label>
+          <select class="select" id="mw-type">
+            <option value="Lari Outdoor|9.0">Lari Outdoor</option>
+            <option value="Bersepeda|8.0">Bersepeda</option>
+            <option value="Jalan Cepat|4.3">Jalan Cepat</option>
+            <option value="Latihan Beban / Gym|5.5">Latihan Beban / Gym</option>
+            <option value="HIIT / Bodyweight|8.2">HIIT / Bodyweight</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mw-title">Nama Sesi (opsional)</label>
+          <input class="input" id="mw-title" type="text" placeholder="Contoh: Easy Run 5K / Gowes Sore" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="mw-dur">Durasi (menit)</label>
+            <input class="input" id="mw-dur" type="number" min="1" max="600" value="30" required />
+          </div>
+          <div class="field">
+            <label for="mw-kcal">Kalori (opsional)</label>
+            <input class="input" id="mw-kcal" type="number" min="0" placeholder="Otomatis" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan Sesi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Log Weight -->
+  <div class="modal-backdrop" id="modal-weight">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 class="card-title" style="font-size:16px;">Catat Berat Badan</h3>
+        <button class="btn btn-secondary btn-sm" data-close="modal-weight">Tutup</button>
+      </div>
+      <form id="weight-form">
+        <div class="field">
+          <label for="wl-date">Tanggal</label>
+          <input class="input" id="wl-date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="wl-val">Berat Badan (kg)</label>
+          <input class="input" id="wl-val" type="number" step="0.1" min="30" max="220" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan Berat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Steps -->
+  <div class="modal-backdrop" id="modal-steps">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 class="card-title" style="font-size:16px;">Ubah Langkah Hari Ini</h3>
+        <button class="btn btn-secondary btn-sm" data-close="modal-steps">Tutup</button>
+      </div>
+      <form id="steps-form">
+        <div class="field">
+          <label for="steps-input">Jumlah Langkah</label>
+          <input class="input" id="steps-input" type="number" min="0" max="100000" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan Langkah</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Import JSON -->
+  <div class="modal-backdrop" id="modal-import">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 class="card-title" style="font-size:16px;">Impor Backup Data (JSON)</h3>
+        <button class="btn btn-secondary btn-sm" data-close="modal-import">Tutup</button>
+      </div>
+      <div class="field">
+        <label for="import-file">Pilih file .json</label>
+        <input class="input" id="import-file" type="file" accept=".json,application/json" />
+      </div>
+      <div class="field">
+        <label for="import-text">Atau tempel teks JSON backup</label>
+        <textarea class="textarea" id="import-text" placeholder='{"profile": ...}'></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-do-import">Pulihkan Data</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm -->
+  <div class="modal-backdrop" id="modal-confirm">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h3 class="card-title" style="font-size:16px;margin-bottom:8px;" id="confirm-title">Konfirmasi</h3>
+      <p class="small muted" id="confirm-msg" style="margin:0 0 14px;"></p>
+      <div class="row">
+        <button class="btn btn-secondary" data-close="modal-confirm" style="flex:1;">Batal</button>
+        <button class="btn btn-danger" id="btn-confirm-ok" style="flex:1;">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
